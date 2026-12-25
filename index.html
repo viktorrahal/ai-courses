@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Viktor Rahal's professional learning portfolio: AI, cloud, enterprise systems, digital transformation and commercial applications. Explore 24 courses and their business relevance.">
+<meta name="color-scheme" content="light">
+<title>Viktor Rahal | AI &amp; Technology Portfolio</title>
+<style>
+:root{
+ --navy:#15334b;--blue:#125f98;--ink:#243646;--muted:#526879;
+ --teal:#087565;--teal-dark:#075e53;--rule:#c9d6df;--paper:#fff;--wash:#f6f9fb;--focus:#116bb0;
+ font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);
+ font-synthesis:none;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;line-height:1.55}
+button,input,select{font:inherit}
+button,a,input{-webkit-tap-highlight-color:transparent}
+a{color:var(--blue)}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.course-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1450px;padding-inline:clamp(20px,3.8vw,60px);margin-inline:auto}
+.site-header{border-bottom:1px solid var(--rule)}
+.site-header .wrap{padding-block:10px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--navy);font-size:clamp(16px,1.65vw,20px);letter-spacing:.025em;margin:0}
+.intro{padding-block:16px 13px}
+.intro-copy{min-width:0}
+.view-buttons{display:inline-flex;gap:7px;flex:0 0 auto;align-items:stretch;max-width:100%}
+.overview-toggle{flex:0 0 auto;border:1px solid var(--teal);background:var(--teal);color:white;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.3;white-space:normal}
+.overview-toggle:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.overview-toggle:focus-visible{outline-color:var(--teal)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--navy);font-weight:700;line-height:1.18}
+h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:-.026em;margin:0 0 6px}
+.intro p{max-width:990px;margin:0;color:var(--muted);font-size:clamp(13px,1.23vw,15px);line-height:1.5}
+.controls-wrap{padding-bottom:10px}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.filters{display:contents}
+.filter{border:1px solid var(--rule);background:var(--paper);color:var(--navy);padding:8px 10px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:600;line-height:1.3}
+.filter:hover{border-color:var(--blue);background:#f1f6fa}
+.filter[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search-area{flex:0 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}
+.search-area input,.search-area select{border:1px solid var(--rule);border-radius:6px;height:35px;padding:7px 9px;color:var(--ink);background:var(--paper);font-size:13px;min-width:0}
+.search-area input{width:135px}.search-area select{width:176px;max-width:100%;cursor:pointer}
+.search-area input::placeholder{color:#607586;opacity:1}
+.clear{border:1px solid var(--rule);background:var(--paper);color:var(--blue);border-radius:6px;padding:7px 8px;cursor:pointer;font-size:13px}
+.clear:hover{background:#edf4f9}
+.results-count{font-size:14px;color:var(--muted);margin:8px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;padding-bottom:38px}
+.grid.overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid.overview .course-card{padding:12px 13px;min-height:59px;justify-content:center;box-shadow:none}
+.grid.overview .course-heading{margin:0}
+.grid.overview .course-heading h2{font-size:15.5px;line-height:1.4;margin:0}
+.course-card{border:1px solid var(--rule);border-left:4px solid #347ba9;border-radius:7px;background:var(--paper);padding:13px 17px 12px;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;box-shadow:0 1px 3px rgba(21,51,75,.035)}
+.course-card.is-highlighted{background:#fff5cb}
+.course-heading{margin-bottom:7px}
+.course-heading h2{font-family:Arial,Helvetica,sans-serif;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:normal;margin:0 0 3px}
+.provider{font-size:14px;color:var(--muted);font-weight:600;margin:0;line-height:1.4}
+.course-copy p{font-size:15.5px;line-height:1.55;margin:0 0 9px}
+.course-copy p:last-child{margin-bottom:0}
+.relevance{padding-top:8px;border-top:1px solid #e6edf2}
+.relevance strong{color:var(--blue)}
+.empty{border:1px solid var(--rule);border-radius:6px;padding:22px;margin:15px 0 32px;background:var(--wash);color:var(--muted)}
+.skip{position:absolute;left:15px;top:-150px;background:#fff;border:2px solid var(--blue);padding:10px;z-index:5}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1450px){.grid{gap:20px}}
+@media(max-width:1100px){
+ .grid.overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .grid{grid-template-columns:1fr;gap:12px;padding-bottom:24px}
+ .grid.overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro{padding-block:14px 12px}
+ .course-card{padding:13px 15px 11px}
+ .site-header .wrap{padding-block:10px}
+ .search-area{flex-basis:auto}
+}
+@media(max-width:420px){.grid.overview{grid-template-columns:1fr}.grid.overview .course-card{min-height:0;padding:14px 15px}.wrap{padding-inline:15px}.filter,.overview-toggle{font-size:13px;padding:8px 10px}.course-copy p,.course-heading h2,.grid.overview .course-heading h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ .wrap{max-width:none;padding-inline:0}.site-header{border:0}.controls-wrap,.skip,.overview-toggle{display:none!important}.grid{display:block}.course-card{break-inside:avoid;box-shadow:none;margin:0 0 12px;padding:11px 15px}.course-heading h2,.course-copy p{font-size:12px}.intro{padding:8px 0 20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#courses">Skip to courses</a>
+<header class="site-header"><div class="wrap"><p class="brand">VIKTOR RAHAL</p></div></header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="main-title">
+    <div class="intro-copy">
+      <h1 id="main-title">AI &amp; Technology Portfolio</h1>
+      <p>My studies build on a professional background in systems development and 17 years of B2B sales, with a focus on AI, cloud, enterprise systems and digital business.</p>
+    </div>
+  </section>
+  <section id="course-controls" class="controls-wrap" aria-label="Find courses" hidden>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filter by subject">
+        <div class="view-buttons" role="group" aria-label="Course views"><button type="button" class="filter" data-category="all" aria-pressed="true">All Courses</button><button id="overview-toggle" class="overview-toggle" type="button" aria-controls="courses" hidden>Overview all courses</button></div>
+<button type="button" class="filter" data-category="AI &amp; Agents" aria-pressed="false">AI &amp; Agents</button>
+<button type="button" class="filter" data-category="Cloud &amp; Data" aria-pressed="false">Cloud &amp; Data</button>
+<button type="button" class="filter" data-category="Enterprise Systems" aria-pressed="false">Enterprise Systems</button>
+<button type="button" class="filter" data-category="AI Strategy &amp; Transformation" aria-pressed="false">AI Strategy &amp; Transformation</button>
+<button type="button" class="filter" data-category="Commercial &amp; Sales" aria-pressed="false">Commercial &amp; Sales</button>
+      </div>
+      <div class="search-area" id="detail-controls">
+        <label for="course-search" class="sr-only">Search courses by name, provider, skill or topic</label>
+        <input id="course-search" type="search" placeholder="Search courses" autocomplete="off" spellcheck="false">
+        <button id="clear-search" class="clear" type="button" hidden>Clear</button>
+        <label for="course-jump" class="sr-only">Jump to a course</label>
+        <select id="course-jump">
+          <option value="">Select a course</option>
+          <option value="course-packt-voice-ai-engineering-create-smart-agents-with-elevenlabs-9l6fa">Voice AI Engineering – Create Smart Agents with ElevenLabs</option>
+<option value="course-enterprise-search-on-generative-ai-app-builder">Enterprise Search on Generative AI App Builder</option>
+<option value="course-agentic-ai">Agentic AI and AI Agents: A Primer for Leaders</option>
+<option value="course-ai-strategy-and-transformation-planning">AI Strategy and Transformation Planning</option>
+<option value="course-ai-agents-creator-tools-for-customer-care-professionals">AI agents and creator tools for customer care professionals</option>
+<option value="course-architecting-solutions-on-aws">Architecting Solutions on AWS</option>
+<option value="course-databricks-lakehouse-fundamentals">Databricks Lakehouse Fundamentals</option>
+<option value="course-aws-cloud-practitioner-essentials">AWS Cloud Practitioner Essentials</option>
+<option value="course-microsoft-azure-cloud-services">Introduction to Microsoft Azure Cloud Services</option>
+<option value="course-enterprise-systems">Enterprise Systems</option>
+<option value="course-requirement-gathering-and-analysis-with-genai-training">Requirement Gathering and Analysis with GenAI Training</option>
+<option value="course-bcg-uva-darden-digital-transformation">Digital Transformation</option>
+<option value="course-generative-ai-strategy">Generative AI &amp; AI Agent Organizational Strategy for Leaders</option>
+<option value="course-advanced-prompt-engineering-for-everyone">Advanced Prompt Engineering for Everyone</option>
+<option value="course-openai-custom-gpts">OpenAI GPTs: Creating Your Own Custom AI Assistants</option>
+<option value="course-gpt-vision">GPT Vision: Seeing the World through Generative AI</option>
+<option value="course-ai-foundations-industry-overview-for-telecommunication">AI Foundations &amp; Industry Overview for Telecommunication</option>
+<option value="course-chatgpt-advanced-data-analysis">ChatGPT Advanced Data Analysis</option>
+<option value="course-chatgpt-excel-formulas-visualizations">ChatGPT + Excel: Master AI-driven Formulas &amp; Visualizations</option>
+<option value="course-chatgpt-excel">ChatGPT + Excel: Master Data, Make Decisions, Tell Stories</option>
+<option value="course-genai-for-account-executives">GenAI for Account Executives</option>
+<option value="course-genai-for-account-managers-personalizing-client-engagement">GenAI for Account Managers: Personalizing Client Engagement</option>
+<option value="course-genai-for-sales-analytics">GenAI for Sales Analytics</option>
+<option value="course-advanced-b2b-sales-for-enterprise-deals">Advanced B2B Sales For Enterprise Deals</option>
+        </select>
+      </div>
+    </div>
+    <p class="results-count" id="results-count" role="status" aria-live="polite">24 courses</p>
+  </section>
+  <section class="grid" id="courses" aria-label="Course descriptions">
+<article class="course-card" data-category="AI &amp; Agents" id="course-packt-voice-ai-engineering-create-smart-agents-with-elevenlabs-9l6fa" tabindex="-1">
+  <header class="course-heading">
+    <h2>Voice AI Engineering – Create Smart Agents with ElevenLabs</h2>
+    <p class="provider">Packt <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Voice-agent architecture: speech recognition, language models, knowledge bases and speech synthesis. ElevenLabs agent configuration, voice selection, conversation management, testing, web and telephony deployment, multilingual support and human handover.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Assess which customer-service interactions can be automated and what integration, quality and escalation requirements matter.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-enterprise-search-on-generative-ai-app-builder" tabindex="-1">
+  <header class="course-heading">
+    <h2>Enterprise Search on Generative AI App Builder</h2>
+    <p class="provider">Google Cloud <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI-powered enterprise search on Google Cloud, including structured and unstructured data, data stores, indexing, metadata, IAM, relevance controls, integration via widgets and APIs, and search analytics.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Identify information-access problems and discuss secure, reliable search across business systems.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-agentic-ai" tabindex="-1">
+  <header class="course-heading">
+    <h2>Agentic AI and AI Agents: A Primer for Leaders</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>How goal-directed AI agents plan tasks, use tools and interact with their environment. The course distinguishes autonomous agents from assistants and predefined workflows, with emphasis on instructions, permissions and human oversight.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Select suitable processes for agent-based automation and define the controls needed before deployment.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI Strategy &amp; Transformation" id="course-ai-strategy-and-transformation-planning" tabindex="-1">
+  <header class="course-heading">
+    <h2>AI Strategy and Transformation Planning</h2>
+    <p class="provider">Microsoft <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI readiness, identification and prioritisation of use cases, data requirements, governance, change management, risk assessment and phased investment planning. Includes total cost of ownership and criteria for moving from pilot to wider adoption.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Connect AI initiatives to business objectives, investment decisions and measurable value.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-ai-agents-creator-tools-for-customer-care-professionals" tabindex="-1">
+  <header class="course-heading">
+    <h2>AI agents and creator tools for customer care professionals</h2>
+    <p class="provider">AI Business School <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>No-code AI applications for customer care, sequential workflows, prompt chaining and the difference between rule-based automation and more autonomous agent teams. Covers model settings, structured inputs, review and escalation.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Identify repetitive support processes that can be automated without losing control of service quality.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-architecting-solutions-on-aws" tabindex="-1">
+  <header class="course-heading">
+    <h2>Architecting Solutions on AWS</h2>
+    <p class="provider">Amazon Web Services <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Cloud architecture based on business and technical requirements. Covers API Gateway, Lambda, messaging, analytical data flows, private connectivity, hybrid migration, container services, monitoring and multi-account security.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Discuss cloud modernisation, system dependencies, availability, migration constraints and operational costs.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-databricks-lakehouse-fundamentals" tabindex="-1">
+  <header class="course-heading">
+    <h2>Databricks Lakehouse Fundamentals</h2>
+    <p class="provider">Pragmatic AI Labs <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Lakehouse architecture for data engineering and analytics, including Spark, PySpark, SQL, ETL pipelines, Delta Lake, ACID transactions, notebooks, Jobs and data governance through Unity Catalog.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Understand how reliable data pipelines and governance support analytics and enterprise AI.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-aws-cloud-practitioner-essentials" tabindex="-1">
+  <header class="course-heading">
+    <h2>AWS Cloud Practitioner Essentials</h2>
+    <p class="provider">Amazon Web Services <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AWS global infrastructure, cloud service models and core services for compute, storage, databases and networking. Covers shared security responsibilities, consumption-based costs, optimisation and support.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Discuss cloud adoption, workload requirements, scalability and the main operational cost drivers.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-microsoft-azure-cloud-services" tabindex="-1">
+  <header class="course-heading">
+    <h2>Introduction to Microsoft Azure Cloud Services</h2>
+    <p class="provider">Microsoft <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Azure cloud fundamentals, covering compute, Blob Storage, Azure Files, virtual networking, VPN Gateway and ExpressRoute. Includes hybrid connectivity, availability and the relationship between cloud resources and existing infrastructure.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Identify requirements for hybrid cloud environments, data access, networking and integration.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Enterprise Systems" id="course-enterprise-systems" tabindex="-1">
+  <header class="course-heading">
+    <h2>Enterprise Systems</h2>
+    <p class="provider">University of Minnesota <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>ERP-supported purchasing, production, inventory, order management, delivery and finance. Covers procurement-to-pay and order-to-cash processes, shared master data, process mapping, system selection, integration and phased implementation.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Recognise where disconnected systems and manual processes create operational and financial problems.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Enterprise Systems" id="course-requirement-gathering-and-analysis-with-genai-training" tabindex="-1">
+  <header class="course-heading">
+    <h2>Requirement Gathering and Analysis with GenAI Training</h2>
+    <p class="provider">Simplilearn <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Requirements elicitation, stakeholder interviews, user stories, use cases, functional and non-functional requirements, acceptance criteria and feedback prioritisation. Includes AI-assisted requirements documentation and review.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Translate customer needs into requirements that sales, architecture and implementation teams can evaluate.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI Strategy &amp; Transformation" id="course-bcg-uva-darden-digital-transformation" tabindex="-1">
+  <header class="course-heading">
+    <h2>Digital Transformation</h2>
+    <p class="provider">University of Virginia Darden School of Business &amp; Boston Consulting Group <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Digital competition, changing business models, customer journeys, modernisation of core operations, new growth opportunities, data and technology, organisational change and business ecosystems.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Connect digital investment to customer value, process improvement and measurable business outcomes.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI Strategy &amp; Transformation" id="course-generative-ai-strategy" tabindex="-1">
+  <header class="course-heading">
+    <h2>Generative AI &amp; AI Agent Organizational Strategy for Leaders</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Organisational strategy for generative and agentic AI, including use-case discovery, workflow design, workforce enablement and vendor-independent approaches to AI adoption. Covers using conversation and meeting information to develop work products.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Identify where AI can improve existing processes and plan responsible adoption across teams.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-advanced-prompt-engineering-for-everyone" tabindex="-1">
+  <header class="course-heading">
+    <h2>Advanced Prompt Engineering for Everyone</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Structured and reusable prompts, in-context learning, classification, clustering, Markdown templates, source references and evaluation of generated outputs. Emphasis on clear task instructions, defined formats and reliable results.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Develop consistent research and information-processing workflows with appropriate human review.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-openai-custom-gpts" tabindex="-1">
+  <header class="course-heading">
+    <h2>OpenAI GPTs: Creating Your Own Custom AI Assistants</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Configuration of custom GPT assistants using tailored instructions, knowledge sources and structured interactions. Covers defining an assistant&#x27;s tasks, handling information gaps and producing consistent outputs.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Understand how reusable AI assistants can support onboarding, knowledge access, requirements and testing.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-gpt-vision" tabindex="-1">
+  <header class="course-heading">
+    <h2>GPT Vision: Seeing the World through Generative AI</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Multimodal generative AI for analysing images and screenshots, extracting structured information, comparing visual inputs and checking interpretations against the original material.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Recognise opportunities to automate visual and document workflows while maintaining reliable verification.</p>
+  </div>
+</article>
+<article class="course-card" data-category="AI &amp; Agents" id="course-ai-foundations-industry-overview-for-telecommunication" tabindex="-1">
+  <header class="course-heading">
+    <h2>AI Foundations &amp; Industry Overview for Telecommunication</h2>
+    <p class="provider">AI CERTs <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI, machine learning, natural language processing and computer vision in telecommunications. Covers network monitoring, disruption prediction, AI-supported customer service, data collection, storage and data pipelines.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Understand how telecom operators can use AI to improve service reliability and customer support.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-chatgpt-advanced-data-analysis" tabindex="-1">
+  <header class="course-heading">
+    <h2>ChatGPT Advanced Data Analysis</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI-assisted analysis of CSV and Excel data, documents and multiple files. Covers data transformation, exploratory analysis, structured information extraction, visualisation and checking analytical results.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Turn customer and commercial data into accurate, understandable decision support.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-chatgpt-excel-formulas-visualizations" tabindex="-1">
+  <header class="course-heading">
+    <h2>ChatGPT + Excel: Master AI-driven Formulas &amp; Visualizations</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI-assisted Excel formulas, basic VBA, visualisation and commercial forecasting. Covers constructing calculations, weighted sales pipeline forecasts, presenting data and verifying assumptions.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Prepare transparent forecasts and communicate sales performance with reliable calculation methods.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Cloud &amp; Data" id="course-chatgpt-excel" tabindex="-1">
+  <header class="course-heading">
+    <h2>ChatGPT + Excel: Master Data, Make Decisions, Tell Stories</h2>
+    <p class="provider">Vanderbilt University <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Data cleaning, combining and transforming datasets, visualisation, interpretation and communicating findings. Emphasis on traceable transformations, identifying errors and making data understandable for decision-making.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Prepare decision-ready account reviews and compare information across multiple sources.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Commercial &amp; Sales" id="course-genai-for-account-executives" tabindex="-1">
+  <header class="course-heading">
+    <h2>GenAI for Account Executives</h2>
+    <p class="provider">Starweaver <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI-supported account and market research, customer-specific value propositions, proposal development and structured follow-up. Focuses on using customer information to prepare relevant commercial messages and next actions.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Improve account preparation and align sales conversations with the customer&#x27;s actual business needs.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Commercial &amp; Sales" id="course-genai-for-account-managers-personalizing-client-engagement" tabindex="-1">
+  <header class="course-heading">
+    <h2>GenAI for Account Managers: Personalizing Client Engagement</h2>
+    <p class="provider">Starweaver <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>AI-assisted account segmentation, interpreting usage and churn signals, personalising engagement, selecting communication channels and planning proactive customer-development actions.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Prioritise account risks and opportunities to support renewals, retention and expansion.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Commercial &amp; Sales" id="course-genai-for-sales-analytics" tabindex="-1">
+  <header class="course-heading">
+    <h2>GenAI for Sales Analytics</h2>
+    <p class="provider">Starweaver <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Sales data preparation, customer segmentation, forecasting and lead prioritisation. Covers AI-supported analysis to compare customer groups, identify patterns and assess the quality of commercial data.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Select promising prospects and strengthen territory planning and pipeline reviews.</p>
+  </div>
+</article>
+<article class="course-card" data-category="Commercial &amp; Sales" id="course-advanced-b2b-sales-for-enterprise-deals" tabindex="-1">
+  <header class="course-heading">
+    <h2>Advanced B2B Sales For Enterprise Deals</h2>
+    <p class="provider">The Expert Academy <span aria-hidden="true">·</span> Coursera</p>
+  </header>
+  <div class="course-copy">
+    <p>Complex enterprise sales, Challenger reframing, stakeholder mapping, opportunity qualification, pipeline management and deal-risk assessment. Covers identifying sponsors, economic buyers and blockers in multi-stakeholder decisions.</p>
+    <p class="relevance"><strong>Business relevance:</strong> Qualify complex opportunities, identify decision dependencies and move negotiations forward.</p>
+  </div>
+</article>
+  </section>
+  <p id="no-results" class="empty" hidden>No courses match your search. Try another term or select All Courses.</p>
+</main>
+<script>
+(function(){
+"use strict";
+const controls = document.getElementById("course-controls");
+const buttons = Array.from(controls.querySelectorAll(".filter"));
+const cards = Array.from(document.querySelectorAll(".course-card"));
+const search = document.getElementById("course-search");
+const clear = document.getElementById("clear-search");
+const jump = document.getElementById("course-jump");
+const count = document.getElementById("results-count");
+const empty = document.getElementById("no-results");
+const grid = document.getElementById("courses");
+const toggle = document.getElementById("overview-toggle");
+const detailControls = document.getElementById("detail-controls");
+let selected = "all";
+let overview = false;
+let highlighted = null;
+const normalize = value => value.normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const index = cards.map(card => ({
+    element:card,
+    category:card.dataset.category,
+    text:normalize(card.dataset.category+" "+card.textContent),
+    details:Array.from(card.querySelectorAll(".provider, .course-copy"))
+}));
+function update(){
+    const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
+    let shown=0;
+    for(const entry of index){
+        const match=overview||((selected==="all"||entry.category===selected)&&tokens.every(token=>entry.text.includes(token)));
+        entry.element.hidden=!match;
+        entry.element.classList.toggle("is-highlighted",entry.element===highlighted);
+        for(const detail of entry.details) detail.hidden=overview;
+        if(match) shown++;
+    }
+    for(const button of buttons){
+        button.hidden=overview&&button.dataset.category!=="all";
+        button.setAttribute("aria-pressed",String(!overview&&button.dataset.category===selected));
+    }
+    count.textContent=shown===cards.length?cards.length+" courses":shown+" of "+cards.length+" courses";
+    clear.hidden=!search.value;
+    empty.hidden=shown!==0;
+    grid.classList.toggle("overview",overview);
+    grid.setAttribute("aria-label",overview?"All course titles":"Course descriptions");
+    detailControls.hidden=overview;
+    toggle.textContent=overview?"Show course details":"Overview all courses";
+}
+for(const button of buttons){
+    button.addEventListener("click",()=>{
+        if(overview){overview=false;search.value="";}
+        selected=button.dataset.category;
+        update();
+    });
+}
+search.addEventListener("input",()=>{jump.value="";update();});
+jump.addEventListener("change",()=>{
+    if(!jump.value)return;
+    const target=document.getElementById(jump.value);
+    if(!target)return;
+    highlighted=target;
+    overview=false;
+    selected="all";
+    search.value="";
+    update();
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+    jump.value="";
+});
+clear.addEventListener("click",()=>{search.value="";update();search.focus();});
+toggle.addEventListener("click",()=>{
+    overview=!overview;
+    selected="all";
+    search.value="";
+    update();
+});
+controls.hidden=false;
+toggle.hidden=false;
+update();
+})();
+</script>
+</body>
+</html>
